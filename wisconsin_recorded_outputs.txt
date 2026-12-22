@@ -1,0 +1,73 @@
+Cell 0
+Dataset shape: (569, 31)
+Number of features: 30
+
+Class counts:
+malignant
+Benign       357
+Malignant    212
+Name: count, dtype: int64
+
+Missing values: 0
+
+Feature names:
+['mean radius', 'mean texture', 'mean perimeter', 'mean area', 'mean smoothness', 'mean compactness', 'mean concavity', 'mean concave points', 'mean symmetry', 'mean fractal dimension', 'radius error', 'texture error', 'perimeter error', 'area error', 'smoothness error', 'compactness error', 'concavity error', 'concave points error', 'symmetry error', 'fractal dimension error', 'worst radius', 'worst texture', 'worst perimeter', 'worst area', 'worst smoothness', 'worst compactness', 'worst concavity', 'worst concave points', 'worst symmetry', 'worst fractal dimension']
+
+
+Cell 2
+Rows with duplicated feature profiles: 0
+
+Size-only features:
+['mean radius', 'mean perimeter', 'mean area', 'radius error', 'perimeter error', 'area error', 'worst radius', 'worst perimeter', 'worst area']
+
+Feature group sizes:
+Size only: 9
+Size + shape + texture: 30
+
+Split summary:
+   Split  Total  Benign  Malignant
+Training    455     285        170
+    Test    114      72         42
+
+Split indices saved.
+
+
+Cell 4
+Finished: Logistic regression | Size only
+Finished: Random forest | Size only
+Finished: Logistic regression | Size + shape + texture
+Finished: Random forest | Size + shape + texture
+
+Training cross-validation results:
+              model          feature_group  n_features                            best_parameters  search_seconds  cv_accuracy  cv_precision  cv_recall  cv_f1  cv_roc_auc  cv_average_precision  cv_f1_fold_sd
+Logistic regression              Size only           9                    {'classifier__C': 10.0}          4.2555       0.9385        0.9139     0.9235 0.9185      0.9853                0.9802         0.0314
+      Random forest              Size only           9 {'max_depth': None, 'min_samples_leaf': 1}         14.4782       0.9407        0.9628     0.8765 0.9164      0.9729                0.9617         0.0229
+Logistic regression Size + shape + texture          30                     {'classifier__C': 0.1}          0.3925       0.9758        0.9827     0.9529 0.9671      0.9947                0.9939         0.0112
+      Random forest Size + shape + texture          30 {'max_depth': None, 'min_samples_leaf': 1}         16.6444       0.9626        0.9592     0.9412 0.9495      0.9891                0.9879         0.0178
+
+
+Cell 6
+Final held-out test results:
+              model          feature_group  accuracy  precision  recall     f1  roc_auc  average_precision  TN  FP  FN  TP
+Logistic regression              Size only    0.9561     0.9744  0.9048 0.9383   0.9934             0.9894  71   1   4  38
+      Random forest              Size only    0.9474     0.9737  0.8810 0.9250   0.9878             0.9809  71   1   5  37
+Logistic regression Size + shape + texture    0.9912     1.0000  0.9762 0.9880   0.9977             0.9966  72   0   1  41
+      Random forest Size + shape + texture    0.9649     1.0000  0.9048 0.9500   0.9970             0.9952  72   0   4  38
+
+Test metrics and predictions saved.
+
+
+Cell 8
+              model  F1_improvement  CI_95_lower  CI_95_upper
+Logistic regression          0.0497      -0.0011       0.1162
+      Random forest          0.0250      -0.0389       0.0912
+
+
+Cell 10
+Saved test_model_comparison.png
+Saved test_confusion_matrices.png
+
+
+Cell 11
+Saved test_roc_pr_curves.png
+Saved training_feature_correlations.png

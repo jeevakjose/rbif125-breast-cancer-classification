@@ -1,0 +1,161 @@
+Cell 0
+Python: 3.13.18
+PyTorch: 2.14.1+cu130
+Scikit-learn: 1.6.1
+Scikit-image: 0.25.2
+Device: cuda
+GPU: Tesla T4
+
+Project folder: /content/breakhis_project
+Setup complete.
+
+
+Cell 1
+
+40X images extracted: 1995
+Image folder: /content/breakhis_project/data/images_40x
+
+First three filenames:
+SOB_B_A-14-22549AB-40-001.png
+SOB_B_A-14-22549AB-40-002.png
+SOB_B_A-14-22549AB-40-003.png
+
+
+Cell 3
+
+Class summary:
+           Images  Patients
+label                      
+Benign        625        24
+Malignant    1370        57
+
+Total images: 1995
+Unique patients: 81
+Files with problems: 0
+Duplicate image rows: 34
+Identical images with conflicting labels: 0
+Patients with conflicting labels: 0
+
+Image dimensions and counts:
+width  height  mode
+700    456     RGB       21
+       460     RGB     1974
+
+
+Cell 5
+Duplicate rows removed: 34
+Images retained: 1961
+
+Split summary:
+                      Images  Patients
+split      label                      
+Training   Benign        395        14
+           Malignant     779        34
+Validation Benign        132         5
+           Malignant     264        11
+Test       Benign         98         5
+           Malignant     293        12
+
+Patient and duplicate leakage checks passed.
+
+
+Cell 7
+Saved: /content/breakhis_project/figures/training_image_examples.png
+
+
+Cell 9
+Features per image: 28
+Training feature matrix: (1174, 28)
+Validation feature matrix: (396, 28)
+All feature values are finite.
+Saved: image_features_splits.csv
+
+
+Cell 11
+Validation results:
+              model                           settings  fit_seconds  accuracy  precision  recall     f1  roc_auc  average_precision
+Logistic regression                              C=0.1       0.0213    0.6490     0.8931  0.5379 0.6714   0.8135             0.8926
+Logistic regression                              C=1.0       0.0274    0.6970     0.9000  0.6136 0.7297   0.8428             0.9131
+Logistic regression                             C=10.0       0.0530    0.7424     0.9219  0.6705 0.7763   0.8678             0.9307
+      Random forest max_depth=None, min_samples_leaf=1       1.5812    0.7500     0.7855  0.8598 0.8210   0.8222             0.8911
+      Random forest max_depth=None, min_samples_leaf=3       1.4823    0.7753     0.8205  0.8485 0.8343   0.8241             0.8943
+      Random forest   max_depth=10, min_samples_leaf=1       2.3254    0.7601     0.8029  0.8485 0.8250   0.8121             0.8837
+      Random forest   max_depth=10, min_samples_leaf=3       1.8825    0.7576     0.8043  0.8409 0.8222   0.8182             0.8932
+
+Selected validation F1:
+Logistic regression: 0.7763
+Random forest: 0.8343
+
+Selected models saved.
+
+
+Cell 13
+BreastCNN(
+  (features): Sequential(
+    (0): Conv2d(3, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (3): Conv2d(16, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (4): ReLU()
+    (5): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (6): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (7): ReLU()
+    (8): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (9): AdaptiveAvgPool2d(output_size=(1, 1))
+  )
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Dropout(p=0.3, inplace=False)
+    (2): Linear(in_features=64, out_features=2, bias=True)
+  )
+)
+
+Trainable parameters: 23,714
+Class weights [benign, malignant]: [1.48607595 0.75353017]
+Output shape: torch.Size([4, 2])
+Training batches: 37
+Validation batches: 13
+
+
+Cell 15
+Epoch 01/30 | Train loss: 0.6934, F1: 0.3921 | Val loss: 0.6896, F1: 0.8000, Recall: 1.0000
+Epoch 02/30 | Train loss: 0.6707, F1: 0.7609 | Val loss: 0.6403, F1: 0.4214, Recall: 0.2689
+Epoch 03/30 | Train loss: 0.5784, F1: 0.7897 | Val loss: 0.5886, F1: 0.5238, Recall: 0.3750
+Epoch 04/30 | Train loss: 0.5471, F1: 0.8275 | Val loss: 0.5599, F1: 0.8556, Recall: 0.8750
+Epoch 05/30 | Train loss: 0.5242, F1: 0.8320 | Val loss: 0.5492, F1: 0.7489, Recall: 0.6553
+Epoch 06/30 | Train loss: 0.5083, F1: 0.8481 | Val loss: 0.5621, F1: 0.8429, Recall: 0.8939
+Epoch 07/30 | Train loss: 0.5105, F1: 0.8452 | Val loss: 0.6370, F1: 0.6238, Recall: 0.4773
+Epoch 08/30 | Train loss: 0.5147, F1: 0.8393 | Val loss: 0.5483, F1: 0.8577, Recall: 0.8788
+Epoch 09/30 | Train loss: 0.5200, F1: 0.8377 | Val loss: 0.5411, F1: 0.8592, Recall: 0.8902
+Epoch 10/30 | Train loss: 0.5156, F1: 0.8513 | Val loss: 0.5297, F1: 0.8283, Recall: 0.7765
+Epoch 11/30 | Train loss: 0.5128, F1: 0.8507 | Val loss: 0.5289, F1: 0.8249, Recall: 0.7765
+Epoch 12/30 | Train loss: 0.5031, F1: 0.8512 | Val loss: 0.7088, F1: 0.5283, Recall: 0.3712
+Epoch 13/30 | Train loss: 0.4996, F1: 0.8553 | Val loss: 0.5311, F1: 0.8297, Recall: 0.7841
+Epoch 14/30 | Train loss: 0.4872, F1: 0.8653 | Val loss: 0.5195, F1: 0.8317, Recall: 0.7955
+
+Early stopping: validation F1 stopped improving.
+
+Restored best model from epoch 9
+Best validation F1: 0.8592
+Training time: 344.1 seconds
+Checkpoint and training history saved.
+
+
+Cell 16
+BreaKHis held-out test results:
+              model  accuracy  precision  recall     f1  roc_auc  average_precision  TN  FP  FN  TP
+Logistic regression    0.7212     0.8594  0.7509 0.8015   0.7615             0.8680  62  36  73 220
+      Random forest    0.7954     0.8873  0.8328 0.8592   0.8146             0.8906  67  31  49 244
+                CNN    0.8721     0.9355  0.8908 0.9126   0.8607             0.9214  80  18  32 261
+
+Metrics and predictions saved.
+
+
+Cell 18
+Saved breakhis_test_comparison.png
+
+
+Cell 19
+                   comparison  F1_improvement  CI_95_lower  CI_95_upper
+CNN minus logistic regression          0.1111       0.0333       0.1947
+      CNN minus random forest          0.0534       0.0086       0.1152
